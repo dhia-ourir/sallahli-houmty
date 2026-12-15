@@ -2,21 +2,22 @@ package sallahli.service;
 
 import sallahli.model.Utilisateur;
 
-// Squelette — à compléter par Dhia
+/** Utilisateur connecté pendant l'exécution. */
 public final class Session {
+    private static Utilisateur utilisateur;
 
     private Session() {
     }
 
     public static void ouvrir(Utilisateur u) {
-        throw new UnsupportedOperationException("À implémenter");
+        utilisateur = u;
     }
 
     public static void fermer() {
-        throw new UnsupportedOperationException("À implémenter");
+        utilisateur = null;
     }
 
     public static Utilisateur getUtilisateur() {
-        throw new UnsupportedOperationException("À implémenter");
+        return utilisateur;
     }
 }

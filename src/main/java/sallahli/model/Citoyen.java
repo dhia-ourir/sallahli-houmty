@@ -1,35 +1,44 @@
 package sallahli.model;
 
-// Squelette — à compléter par Dhia
+import sallahli.service.ServiceSmsSimule;
+
 public class Citoyen extends Utilisateur {
+    private static final long serialVersionUID = 1L;
+
+    private String quartier;
+    private boolean smsActive;
 
     public Citoyen(String nom, String prenom, String email, String motDePasse, String telephone, String quartier) {
         super(nom, prenom, email, motDePasse, telephone);
+        this.quartier = quartier;
     }
 
     @Override
     public void recevoirNotification(String message) {
-        throw new UnsupportedOperationException("À implémenter");
+        super.recevoirNotification(message);
+        if (smsActive) {
+            ServiceSmsSimule.envoyer(getTelephone(), message);
+        }
     }
 
     @Override
     public String getRole() {
-        throw new UnsupportedOperationException("À implémenter");
+        return "CITOYEN";
     }
 
     public String getQuartier() {
-        throw new UnsupportedOperationException("À implémenter");
+        return quartier;
     }
 
     public void setQuartier(String quartier) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.quartier = quartier;
     }
 
     public boolean isSmsActive() {
-        throw new UnsupportedOperationException("À implémenter");
+        return smsActive;
     }
 
     public void setSmsActive(boolean smsActive) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.smsActive = smsActive;
     }
 }
