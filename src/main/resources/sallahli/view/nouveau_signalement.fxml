@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sallahli.controller.NouveauSignalementController">
+    <top><fx:include source="barre_citoyen.fxml"/></top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <HBox alignment="TOP_CENTER">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <VBox styleClass="carte" spacing="10" prefWidth="560">
+                    <Label text="Nouveau signalement" styleClass="titre-section"/>
+                    <Label text="Type de problème"/>
+                    <ComboBox fx:id="type" promptText="Choisir un type" maxWidth="Infinity"/>
+                    <Label text="Titre"/>
+                    <TextField fx:id="titre"/>
+                    <Label text="Description"/>
+                    <TextArea fx:id="description" prefRowCount="4" wrapText="true"/>
+                    <Label text="Adresse"/>
+                    <TextField fx:id="adresse"/>
+                    <VBox fx:id="boxProfondeur" spacing="6">
+                        <Label text="Profondeur du trou (cm)"/>
+                        <TextField fx:id="profondeur" promptText="ex. 12"/>
+                    </VBox>
+                    <VBox fx:id="boxLampadaires" spacing="6">
+                        <Label text="Nombre de lampadaires en panne"/>
+                        <Spinner fx:id="nbLampadaires"/>
+                    </VBox>
+                    <VBox fx:id="boxFuite">
+                        <CheckBox fx:id="fuiteImportante" text="Fuite importante"/>
+                    </VBox>
+                    <VBox fx:id="boxDechets">
+                        <CheckBox fx:id="dechetsDangereux" text="Déchets dangereux"/>
+                    </VBox>
+                    <CheckBox fx:id="sms" text="Me notifier par SMS des changements d'état"/>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Annuler" onAction="#annuler"/>
+                        <Button text="Envoyer le signalement" onAction="#envoyer" styleClass="principal"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
