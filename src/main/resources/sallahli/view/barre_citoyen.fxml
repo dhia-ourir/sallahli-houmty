@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sallahli.controller.BarreCitoyenController" styleClass="barre">
+    <Label text="Sallahli Houmti" styleClass="titre-barre"/>
+    <Button text="Fil du quartier" onAction="#allerFil"/>
+    <Button text="Nouveau signalement" onAction="#allerNouveau"/>
+    <Button text="Mes signalements" onAction="#allerMesSignalements"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="utilisateur" styleClass="utilisateur"/>
+    <Button text="Déconnexion" onAction="#deconnexion"/>
+</HBox>
