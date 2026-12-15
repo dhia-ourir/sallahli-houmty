@@ -16,6 +16,11 @@ public class Main extends Application {
         stage.show();
     }
 
+    // Squelette — à compléter par Ahmed Yassine (chargement des écrans FXML)
+    public static void changerEcran(String fxml) {
+        throw new UnsupportedOperationException("À implémenter");
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
