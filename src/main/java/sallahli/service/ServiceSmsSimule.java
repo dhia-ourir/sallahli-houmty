@@ -1,11 +1,11 @@
 package sallahli.service;
 
-// Squelette — à compléter par Ahmed Yassine
+/** Acteur secondaire « Service SMS » : le prototype affiche les SMS au lieu de les envoyer. */
 public final class ServiceSmsSimule {
     private ServiceSmsSimule() {
     }
 
     public static void envoyer(String telephone, String message) {
-        throw new UnsupportedOperationException("À implémenter");
+        System.out.println("[SMS simulé → " + telephone + "] " + message);
     }
 }
