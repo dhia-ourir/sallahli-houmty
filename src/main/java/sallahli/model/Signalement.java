@@ -5,131 +5,193 @@ import sallahli.interfaces.Votable;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-// Squelette — à compléter par Anas
 public abstract class Signalement implements Votable, Escaladable, Serializable {
+    private static final long serialVersionUID = 1L;
+    private static int prochainId = 1;
+    /** Poids d'un vote dans la priorité (RG4) ; chaque type ajoute son propre bonus. */
+    protected static final int POIDS_VOTE = 10;
+
+    private final int id;
+    private String titre;
+    private String description;
+    private String adresse;
+    private final String quartier;
+    private final LocalDateTime dateCreation;
+    private LocalDateTime echeance;
+    private StatutSignalement statut = StatutSignalement.NOUVEAU;
+    private final Citoyen auteur;
+    private final Set<Citoyen> votants = new HashSet<>();
+    private final List<Intervention> interventions = new ArrayList<>();
+    private String motifRejet;
+    private boolean escalade; // déjà escaladé : on ne ré-escalade pas après la réassignation
 
     protected Signalement(Citoyen auteur, String titre, String description, String adresse) {
+        if (auteur == null) {
+            throw new IllegalArgumentException("Le signalement doit avoir un auteur.");
+        }
+        this.titre = obligatoire(titre, "Le titre");
+        this.description = obligatoire(description, "La description");
+        this.adresse = obligatoire(adresse, "L'adresse");
+        this.auteur = auteur;
+        this.quartier = auteur.getQuartier();
+        this.dateCreation = LocalDateTime.now();
+        this.echeance = dateCreation.plusHours(48); // RG2 ; le gestionnaire applique son délai paramétrable
+        this.id = prochainId++;
+    }
+
+    private static String obligatoire(String valeur, String champ) {
+        if (valeur == null || valeur.isBlank()) {
+            throw new IllegalArgumentException(champ + " est obligatoire.");
+        }
+        return valeur.trim();
     }
 
     public abstract int calculerPriorite();
 
     public abstract Specialite getSpecialiteRequise();
 
+    /** Libellé du type de problème, affiché dans les écrans. */
     public abstract String getType();
 
+    /** Valeur du champ propre au type (profondeur, nombre de lampadaires…). */
     public abstract String getDetails();
 
+    /** RG1 : un vote par citoyen, pas pour son propre signalement, seulement dans son quartier. */
     @Override
     public boolean voter(Citoyen c) {
-        throw new UnsupportedOperationException("À implémenter");
+        if (c == null || c == auteur || !quartier.equals(c.getQuartier())
+                || statut == StatutSignalement.RESOLU || statut == StatutSignalement.REJETE) {
+            return false;
+        }
+        return votants.add(c);
     }
 
     public boolean aVote(Citoyen c) {
-        throw new UnsupportedOperationException("À implémenter");
+        return votants.contains(c);
     }
 
     @Override
     public int getNbVotes() {
-        throw new UnsupportedOperationException("À implémenter");
+        return votants.size();
     }
 
+    /** RG3 : ni résolu ni rejeté à l'échéance. */
     @Override
     public boolean estEnRetard(LocalDateTime maintenant) {
-        throw new UnsupportedOperationException("À implémenter");
+        return !escalade
+                && statut != StatutSignalement.RESOLU
+                && statut != StatutSignalement.REJETE
+                && maintenant.isAfter(echeance);
     }
 
     @Override
     public void escalader() {
-        throw new UnsupportedOperationException("À implémenter");
+        escalade = true;
+        changerStatut(StatutSignalement.ESCALADE);
     }
 
+    /** RG6 : chaque changement d'état est notifié à l'auteur. */
     public void changerStatut(StatutSignalement st) {
-        throw new UnsupportedOperationException("À implémenter");
+        if (st == statut) {
+            return;
+        }
+        statut = st;
+        String message = "Votre signalement « " + titre + " » est maintenant : " + st + ".";
+        if (st == StatutSignalement.REJETE && motifRejet != null) {
+            message += " Motif : " + motifRejet;
+        }
+        auteur.recevoirNotification(message);
     }
 
     public void ajouterIntervention(Intervention i) {
-        throw new UnsupportedOperationException("À implémenter");
+        interventions.add(i);
+        changerStatut(StatutSignalement.ASSIGNE);
     }
 
     public Intervention getInterventionCourante() {
-        throw new UnsupportedOperationException("À implémenter");
+        return interventions.isEmpty() ? null : interventions.get(interventions.size() - 1);
     }
 
     public Technicien getTechnicienAssigne() {
-        throw new UnsupportedOperationException("À implémenter");
+        Intervention i = getInterventionCourante();
+        return i == null ? null : i.getTechnicien();
     }
 
     public List<Intervention> getInterventions() {
-        throw new UnsupportedOperationException("À implémenter");
+        return Collections.unmodifiableList(interventions);
     }
 
     public static void initialiserProchainId(int id) {
-        throw new UnsupportedOperationException("À implémenter");
+        prochainId = id;
     }
 
     public boolean aEteEscalade() {
-        throw new UnsupportedOperationException("À implémenter");
+        return escalade;
     }
 
     void setEcheance(LocalDateTime echeance) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.echeance = echeance;
     }
 
     void setMotifRejet(String motifRejet) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.motifRejet = motifRejet;
     }
 
     public int getId() {
-        throw new UnsupportedOperationException("À implémenter");
+        return id;
     }
 
     public String getTitre() {
-        throw new UnsupportedOperationException("À implémenter");
+        return titre;
     }
 
     public void setTitre(String titre) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.titre = obligatoire(titre, "Le titre");
     }
 
     public String getDescription() {
-        throw new UnsupportedOperationException("À implémenter");
+        return description;
     }
 
     public void setDescription(String description) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.description = obligatoire(description, "La description");
     }
 
     public String getAdresse() {
-        throw new UnsupportedOperationException("À implémenter");
+        return adresse;
     }
 
     public void setAdresse(String adresse) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.adresse = obligatoire(adresse, "L'adresse");
     }
 
     public String getQuartier() {
-        throw new UnsupportedOperationException("À implémenter");
+        return quartier;
     }
 
     public LocalDateTime getDateCreation() {
-        throw new UnsupportedOperationException("À implémenter");
+        return dateCreation;
     }
 
     public LocalDateTime getEcheance() {
-        throw new UnsupportedOperationException("À implémenter");
+        return echeance;
     }
 
     public StatutSignalement getStatut() {
-        throw new UnsupportedOperationException("À implémenter");
+        return statut;
     }
 
     public Citoyen getAuteur() {
-        throw new UnsupportedOperationException("À implémenter");
+        return auteur;
     }
 
     public String getMotifRejet() {
-        throw new UnsupportedOperationException("À implémenter");
+        return motifRejet;
     }
 }
