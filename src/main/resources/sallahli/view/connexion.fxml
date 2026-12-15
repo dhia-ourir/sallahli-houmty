@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sallahli.controller.ConnexionController">
+    <top>
+        <VBox styleClass="bandeau" alignment="CENTER" spacing="4">
+            <Label text="Sallahli Houmti" styleClass="titre-app"/>
+            <Label text="صلّحلي حومتي · Signalez, votez et suivez la réparation de votre quartier" styleClass="sous-titre"/>
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="30" alignment="TOP_CENTER">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            <VBox styleClass="carte" spacing="10" prefWidth="360" maxHeight="-Infinity">
+                <Label text="Connexion" styleClass="titre-section"/>
+                <Label text="E-mail"/>
+                <TextField fx:id="emailConnexion" promptText="exemple@test.tn"/>
+                <Label text="Mot de passe"/>
+                <PasswordField fx:id="mdpConnexion" onAction="#seConnecter"/>
+                <Button text="Se connecter" onAction="#seConnecter" styleClass="principal" maxWidth="Infinity"/>
+                <Label wrapText="true" styleClass="aide"
+                       text="Comptes de test (mot de passe 1234) : sami@test.tn, karim@test.tn, agent@test.tn, responsable@test.tn, voirie@test.tn, eau@test.tn… La liste complète est dans le README."/>
+            </VBox>
+            <VBox styleClass="carte" spacing="10" prefWidth="440" maxHeight="-Infinity">
+                <Label text="Inscription citoyen" styleClass="titre-section"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Nom" GridPane.rowIndex="0"/>
+                    <TextField fx:id="nom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Prénom" GridPane.rowIndex="1"/>
+                    <TextField fx:id="prenom" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="E-mail" GridPane.rowIndex="2"/>
+                    <TextField fx:id="email" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Téléphone" GridPane.rowIndex="3"/>
+                    <TextField fx:id="telephone" promptText="8 chiffres" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Quartier" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="quartier" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Mot de passe" GridPane.rowIndex="5"/>
+                    <PasswordField fx:id="mdp" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Confirmation" GridPane.rowIndex="6"/>
+                    <PasswordField fx:id="mdpConfirmation" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Button text="S'inscrire" onAction="#sInscrire" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+    </center>
+    <bottom>
+        <HBox styleClass="pied" alignment="CENTER_LEFT">
+            <CheckBox fx:id="modeDemo" onAction="#changerModeDemo"
+                      text="Mode démonstration : échéance de 2 minutes au lieu de 48 heures (pour les nouveaux signalements)"/>
+        </HBox>
+    </bottom>
+</BorderPane>
