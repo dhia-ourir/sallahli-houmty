@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.PieChart?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sallahli.controller.EspaceResponsableController">
+    <top>
+        <HBox styleClass="barre">
+            <Label text="Sallahli Houmti · Espace responsable" styleClass="titre-barre"/>
+            <Button text="Espace agent" onAction="#allerAgent"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="utilisateur" styleClass="utilisateur"/>
+            <Button text="Actualiser" onAction="#rafraichir"/>
+            <Button text="Déconnexion" onAction="#deconnexion"/>
+        </HBox>
+    </top>
+    <center>
+        <HBox styleClass="contenu">
+            <VBox spacing="8" HBox.hgrow="ALWAYS" prefWidth="560">
+                <Label text="Signalements escaladés à réassigner" styleClass="titre-section"/>
+                <TableView fx:id="tableEscalades" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colPriorite" text="Priorité" maxWidth="900"/>
+                        <TableColumn fx:id="colType" text="Type"/>
+                        <TableColumn fx:id="colTitre" text="Titre" prefWidth="170"/>
+                        <TableColumn fx:id="colQuartier" text="Quartier"/>
+                        <TableColumn fx:id="colTechnicien" text="Technicien actuel"/>
+                        <TableColumn fx:id="colEcheance" text="Échéance"/>
+                    </columns>
+                    <placeholder><Label text="Aucun signalement escaladé."/></placeholder>
+                </TableView>
+                <Label fx:id="details" wrapText="true" styleClass="details" minHeight="70"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="techniciens" promptText="Nouveau technicien" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Réassigner" onAction="#reassigner" styleClass="principal"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Notifications" styleClass="titre-section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Tout marquer comme lu" onAction="#toutMarquerLu"/>
+                </HBox>
+                <ListView fx:id="notifications" prefHeight="120"/>
+            </VBox>
+            <VBox spacing="8" styleClass="carte" prefWidth="420">
+                <Label text="Statistiques par quartier" styleClass="titre-section"/>
+                <ComboBox fx:id="quartier" maxWidth="Infinity"/>
+                <PieChart fx:id="graphique" legendVisible="false" VBox.vgrow="ALWAYS"/>
+                <Label fx:id="resume" wrapText="true"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
