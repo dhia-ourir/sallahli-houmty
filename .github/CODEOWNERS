@@ -1,60 +1,60 @@
 # Chaque fichier est relu par son auteur. Remplacer les @TODO-… par les vrais pseudos GitHub avant de pousser.
 # La dernière règle qui correspond l'emporte.
 
-*                                        @TODO-dhia
-/.github/                                @TODO-dhia
+*                                        @dhia-ourir
+/.github/                                @dhia-ourir
 
 # Dhia — utilisateurs, connexion, outils partagés
-/src/main/java/sallahli/model/Utilisateur.java          @TODO-dhia
-/src/main/java/sallahli/model/Citoyen.java              @TODO-dhia
-/src/main/java/sallahli/model/Notification.java         @TODO-dhia
-/src/main/java/sallahli/interfaces/Notifiable.java      @TODO-dhia
-/src/main/java/sallahli/service/Session.java            @TODO-dhia
-/src/main/java/sallahli/controller/Ui.java              @TODO-dhia
-/src/main/java/sallahli/controller/ConnexionController.java      @TODO-dhia
-/src/main/java/sallahli/controller/BarreCitoyenController.java   @TODO-dhia
-/src/main/resources/sallahli/view/connexion.fxml                  @TODO-dhia
-/src/main/resources/sallahli/view/barre_citoyen.fxml              @TODO-dhia
+/src/main/java/sallahli/model/Utilisateur.java          @dhia-ourir
+/src/main/java/sallahli/model/Citoyen.java              @dhia-ourir
+/src/main/java/sallahli/model/Notification.java         @dhia-ourir
+/src/main/java/sallahli/interfaces/Notifiable.java      @dhia-ourir
+/src/main/java/sallahli/service/Session.java            @dhia-ourir
+/src/main/java/sallahli/controller/Ui.java              @dhia-ourir
+/src/main/java/sallahli/controller/ConnexionController.java      @dhia-ourir
+/src/main/java/sallahli/controller/BarreCitoyenController.java   @dhia-ourir
+/src/main/resources/sallahli/view/connexion.fxml                  @dhia-ourir
+/src/main/resources/sallahli/view/barre_citoyen.fxml              @dhia-ourir
 
 # Anas — signalements, votes, fil du quartier
-/src/main/java/sallahli/model/Signalement.java          @TODO-anas
-/src/main/java/sallahli/model/NidDePoule.java           @TODO-anas
-/src/main/java/sallahli/model/PanneEclairage.java       @TODO-anas
-/src/main/java/sallahli/model/FuiteEau.java             @TODO-anas
-/src/main/java/sallahli/model/DepotDechets.java         @TODO-anas
-/src/main/java/sallahli/model/StatutSignalement.java    @TODO-anas
-/src/main/java/sallahli/interfaces/Votable.java         @TODO-anas
-/src/main/java/sallahli/controller/FilQuartierController.java    @TODO-anas
-/src/main/resources/sallahli/view/fil_quartier.fxml               @TODO-anas
+/src/main/java/sallahli/model/Signalement.java          @ops666v1
+/src/main/java/sallahli/model/NidDePoule.java           @ops666v1
+/src/main/java/sallahli/model/PanneEclairage.java       @ops666v1
+/src/main/java/sallahli/model/FuiteEau.java             @ops666v1
+/src/main/java/sallahli/model/DepotDechets.java         @ops666v1
+/src/main/java/sallahli/model/StatutSignalement.java    @ops666v1
+/src/main/java/sallahli/interfaces/Votable.java         @ops666v1
+/src/main/java/sallahli/controller/FilQuartierController.java    @ops666v1
+/src/main/resources/sallahli/view/fil_quartier.fxml               @ops666v1
 
 # Amine — personnel, interventions, espaces agent et technicien, tests
-/src/main/java/sallahli/model/Personnel.java            @TODO-amine
-/src/main/java/sallahli/model/Agent.java                @TODO-amine
-/src/main/java/sallahli/model/Technicien.java           @TODO-amine
-/src/main/java/sallahli/model/Intervention.java         @TODO-amine
-/src/main/java/sallahli/model/Specialite.java           @TODO-amine
-/src/main/java/sallahli/controller/EspaceAgentController.java      @TODO-amine
-/src/main/java/sallahli/controller/EspaceTechnicienController.java @TODO-amine
-/src/main/resources/sallahli/view/espace_agent.fxml               @TODO-amine
-/src/main/resources/sallahli/view/espace_technicien.fxml          @TODO-amine
-/src/test/                         @TODO-amine
-/pom.xml                           @TODO-amine
+/src/main/java/sallahli/model/Personnel.java            @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/model/Agent.java                @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/model/Technicien.java           @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/model/Intervention.java         @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/model/Specialite.java           @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/controller/EspaceAgentController.java      @mohamedamineahmadi2025-cloud
+/src/main/java/sallahli/controller/EspaceTechnicienController.java @mohamedamineahmadi2025-cloud
+/src/main/resources/sallahli/view/espace_agent.fxml               @mohamedamineahmadi2025-cloud
+/src/main/resources/sallahli/view/espace_technicien.fxml          @mohamedamineahmadi2025-cloud
+/src/test/                         @mohamedamineahmadi2025-cloud
+/pom.xml                           @mohamedamineahmadi2025-cloud
 
 # Elaa — délais, escalade, espace responsable, README
-/src/main/java/sallahli/model/GestionnaireSignalements.java      @TODO-elaa
-/src/main/java/sallahli/model/Responsable.java          @TODO-elaa
-/src/main/java/sallahli/interfaces/Escaladable.java     @TODO-elaa
-/src/main/java/sallahli/controller/EspaceResponsableController.java @TODO-elaa
-/src/main/resources/sallahli/view/espace_responsable.fxml         @TODO-elaa
-/README.md                         @TODO-elaa
+/src/main/java/sallahli/model/GestionnaireSignalements.java      @elaabousselmi12
+/src/main/java/sallahli/model/Responsable.java          @elaabousselmi12
+/src/main/java/sallahli/interfaces/Escaladable.java     @elaabousselmi12
+/src/main/java/sallahli/controller/EspaceResponsableController.java @elaabousselmi12
+/src/main/resources/sallahli/view/espace_responsable.fxml         @elaabousselmi12
+/README.md                         @elaabousselmi12
 
 # Ahmed Yassine — données, SMS, Main, formulaires, style
-/src/main/java/sallahli/Main.java                       @TODO-ahmed
-/src/main/java/sallahli/service/DataStore.java          @TODO-ahmed
-/src/main/java/sallahli/service/ServiceSmsSimule.java   @TODO-ahmed
-/src/main/java/sallahli/controller/NouveauSignalementController.java @TODO-ahmed
-/src/main/java/sallahli/controller/MesSignalementsController.java    @TODO-ahmed
-/src/main/resources/sallahli/view/nouveau_signalement.fxml        @TODO-ahmed
-/src/main/resources/sallahli/view/mes_signalements.fxml           @TODO-ahmed
-/src/main/resources/sallahli/view/style.css                       @TODO-ahmed
-/.gitignore                        @TODO-ahmed
+/src/main/java/sallahli/Main.java                       @ahmedyassineazzouni2025-source
+/src/main/java/sallahli/service/DataStore.java          @ahmedyassineazzouni2025-source
+/src/main/java/sallahli/service/ServiceSmsSimule.java   @ahmedyassineazzouni2025-source
+/src/main/java/sallahli/controller/NouveauSignalementController.java @ahmedyassineazzouni2025-source
+/src/main/java/sallahli/controller/MesSignalementsController.java    @ahmedyassineazzouni2025-source
+/src/main/resources/sallahli/view/nouveau_signalement.fxml        @ahmedyassineazzouni2025-source
+/src/main/resources/sallahli/view/mes_signalements.fxml           @ahmedyassineazzouni2025-source
+/src/main/resources/sallahli/view/style.css                       @ahmedyassineazzouni2025-source
+/.gitignore                        @ahmedyassineazzouni2025-source
