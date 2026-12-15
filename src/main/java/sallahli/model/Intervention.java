@@ -3,57 +3,82 @@ package sallahli.model;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-// Squelette — à compléter par Amine
 public class Intervention implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private static int prochainId = 1;
+
+    private final int id;
+    private final LocalDateTime dateAssignation;
+    private LocalDateTime dateDebut;
+    private LocalDateTime dateFin;
+    private String compteRendu;
+    private final Signalement signalement;
+    private final Technicien technicien;
+    private final Agent agent;
 
     public Intervention(Signalement signalement, Technicien technicien, Agent agent) {
+        this.id = prochainId++;
+        this.signalement = signalement;
+        this.technicien = technicien;
+        this.agent = agent;
+        this.dateAssignation = LocalDateTime.now();
     }
 
     public void demarrer() {
-        throw new UnsupportedOperationException("À implémenter");
+        if (estTerminee()) {
+            throw new IllegalStateException("Cette intervention est déjà terminée.");
+        }
+        if (dateDebut != null) {
+            throw new IllegalStateException("Cette intervention est déjà démarrée.");
+        }
+        dateDebut = LocalDateTime.now();
     }
 
     public void terminer(String compteRendu) {
-        throw new UnsupportedOperationException("À implémenter");
+        if (estTerminee()) {
+            throw new IllegalStateException("Cette intervention est déjà terminée.");
+        }
+        this.compteRendu = compteRendu;
+        dateFin = LocalDateTime.now();
     }
 
     public boolean estTerminee() {
-        throw new UnsupportedOperationException("À implémenter");
+        return dateFin != null;
     }
 
     public static void initialiserProchainId(int id) {
-        throw new UnsupportedOperationException("À implémenter");
+        prochainId = id;
     }
 
     public int getId() {
-        throw new UnsupportedOperationException("À implémenter");
+        return id;
     }
 
     public LocalDateTime getDateAssignation() {
-        throw new UnsupportedOperationException("À implémenter");
+        return dateAssignation;
     }
 
     public LocalDateTime getDateDebut() {
-        throw new UnsupportedOperationException("À implémenter");
+        return dateDebut;
     }
 
     public LocalDateTime getDateFin() {
-        throw new UnsupportedOperationException("À implémenter");
+        return dateFin;
     }
 
     public String getCompteRendu() {
-        throw new UnsupportedOperationException("À implémenter");
+        return compteRendu;
     }
 
     public Signalement getSignalement() {
-        throw new UnsupportedOperationException("À implémenter");
+        return signalement;
     }
 
     public Technicien getTechnicien() {
-        throw new UnsupportedOperationException("À implémenter");
+        return technicien;
     }
 
     public Agent getAgent() {
-        throw new UnsupportedOperationException("À implémenter");
+        return agent;
     }
 }
