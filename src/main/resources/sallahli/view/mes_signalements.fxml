@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sallahli.controller.MesSignalementsController">
+    <top><fx:include source="barre_citoyen.fxml"/></top>
+    <center>
+        <VBox styleClass="contenu">
+            <Label text="Mes signalements" styleClass="titre-section"/>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colTitre" text="Titre" prefWidth="220"/>
+                    <TableColumn fx:id="colType" text="Type"/>
+                    <TableColumn fx:id="colStatut" text="État"/>
+                    <TableColumn fx:id="colTechnicien" text="Technicien assigné"/>
+                    <TableColumn fx:id="colVotes" text="Votes" maxWidth="900"/>
+                    <TableColumn fx:id="colEcheance" text="Échéance"/>
+                    <TableColumn fx:id="colTemps" text="Temps restant" prefWidth="150"/>
+                </columns>
+                <placeholder><Label text="Vous n'avez encore rien signalé."/></placeholder>
+            </TableView>
+            <Label fx:id="details" wrapText="true" styleClass="details" minHeight="60"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Notifications" styleClass="titre-section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Tout marquer comme lu" onAction="#toutMarquerLu"/>
+            </HBox>
+            <ListView fx:id="notifications" prefHeight="160"/>
+        </VBox>
+    </center>
+</BorderPane>
