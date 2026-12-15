@@ -1,0 +1,98 @@
+/* Feuille de style commune à tous les écrans */
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f5f1;
+}
+
+.bandeau {
+    -fx-background-color: #1f6f50;
+    -fx-padding: 22 24;
+}
+
+.titre-app {
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.sous-titre {
+    -fx-text-fill: #d5e8dc;
+}
+
+.barre {
+    -fx-background-color: #1f6f50;
+    -fx-padding: 10 16;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+
+.titre-barre {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 12 0 0;
+}
+
+.utilisateur {
+    -fx-text-fill: #d5e8dc;
+}
+
+.barre .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.barre .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.contenu {
+    -fx-padding: 16;
+    -fx-spacing: 12;
+}
+
+.carte {
+    -fx-background-color: white;
+    -fx-padding: 18;
+    -fx-background-radius: 6;
+    -fx-border-color: #dce3da;
+    -fx-border-radius: 6;
+}
+
+.titre-section {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d3b2e;
+}
+
+.button.principal {
+    -fx-background-color: #1f6f50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.principal:hover {
+    -fx-background-color: #185a41;
+}
+
+.button.danger {
+    -fx-background-color: #b03a3a;
+    -fx-text-fill: white;
+}
+
+.aide {
+    -fx-text-fill: #5a6a61;
+    -fx-font-size: 12px;
+}
+
+.details {
+    -fx-text-fill: #26332c;
+}
+
+.pied {
+    -fx-padding: 10 24;
+    -fx-background-color: #e5ebe3;
+}
