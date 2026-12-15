@@ -3,25 +3,31 @@ package sallahli.model;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-// Squelette — à compléter par Dhia
 public class Notification implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private final LocalDateTime date;
+    private final String message;
+    private boolean lue;
 
     public Notification(String message) {
+        this.date = LocalDateTime.now();
+        this.message = message;
     }
 
     public void marquerLue() {
-        throw new UnsupportedOperationException("À implémenter");
+        lue = true;
     }
 
     public LocalDateTime getDate() {
-        throw new UnsupportedOperationException("À implémenter");
+        return date;
     }
 
     public String getMessage() {
-        throw new UnsupportedOperationException("À implémenter");
+        return message;
     }
 
     public boolean isLue() {
-        throw new UnsupportedOperationException("À implémenter");
+        return lue;
     }
 }
