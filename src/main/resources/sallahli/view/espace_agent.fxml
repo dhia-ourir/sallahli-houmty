@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sallahli.controller.EspaceAgentController">
+    <top>
+        <HBox styleClass="barre">
+            <Label text="Sallahli Houmti · Espace agent" styleClass="titre-barre"/>
+            <Button fx:id="boutonResponsable" text="Espace responsable" onAction="#allerResponsable"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="utilisateur" styleClass="utilisateur"/>
+            <Button text="Actualiser" onAction="#rafraichir"/>
+            <Button text="Déconnexion" onAction="#deconnexion"/>
+        </HBox>
+    </top>
+    <center>
+        <HBox styleClass="contenu">
+            <VBox spacing="8" HBox.hgrow="ALWAYS" prefWidth="500">
+                <Label text="Nouveaux signalements à valider" styleClass="titre-section"/>
+                <TableView fx:id="tableNouveaux" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colNType" text="Type"/>
+                        <TableColumn fx:id="colNTitre" text="Titre" prefWidth="180"/>
+                        <TableColumn fx:id="colNQuartier" text="Quartier"/>
+                        <TableColumn fx:id="colNAuteur" text="Auteur"/>
+                        <TableColumn fx:id="colNDate" text="Créé le"/>
+                    </columns>
+                    <placeholder><Label text="Aucun nouveau signalement."/></placeholder>
+                </TableView>
+                <Label fx:id="detailsNouveau" wrapText="true" styleClass="details" minHeight="70"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button text="Valider" onAction="#valider" styleClass="principal"/>
+                    <TextField fx:id="motif" promptText="Motif du rejet" HBox.hgrow="ALWAYS"/>
+                    <Button text="Rejeter" onAction="#rejeter" styleClass="danger"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS" prefWidth="500">
+                <Label text="Signalements validés, par priorité" styleClass="titre-section"/>
+                <TableView fx:id="tableValides" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colVPriorite" text="Priorité" maxWidth="900"/>
+                        <TableColumn fx:id="colVType" text="Type"/>
+                        <TableColumn fx:id="colVTitre" text="Titre" prefWidth="160"/>
+                        <TableColumn fx:id="colVQuartier" text="Quartier"/>
+                        <TableColumn fx:id="colVSpecialite" text="Spécialité"/>
+                        <TableColumn fx:id="colVTemps" text="Temps restant" prefWidth="140"/>
+                    </columns>
+                    <placeholder><Label text="Aucun signalement validé en attente."/></placeholder>
+                </TableView>
+                <Label fx:id="detailsValide" wrapText="true" styleClass="details" minHeight="70"/>
+                <Label fx:id="messageTechniciens" wrapText="true" styleClass="aide"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="techniciens" promptText="Technicien" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Assigner" onAction="#assigner" styleClass="principal"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
