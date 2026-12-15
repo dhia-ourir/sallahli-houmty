@@ -3,74 +3,112 @@ package sallahli.model;
 import sallahli.interfaces.Notifiable;
 
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HexFormat;
 import java.util.List;
 
-// Squelette — à compléter par Dhia
 public abstract class Utilisateur implements Notifiable, Serializable {
+    private static final long serialVersionUID = 1L;
+    private static int prochainId = 1;
+
+    private final int id;
+    private String nom;
+    private String prenom;
+    private final String email;
+    private String motDePasse; // empreinte SHA-256 salée ; volontairement sans getter
+    private String sel;
+    private String telephone;
+    private final List<Notification> notifications = new ArrayList<>();
 
     protected Utilisateur(String nom, String prenom, String email, String motDePasse, String telephone) {
+        this.id = prochainId++;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email.trim().toLowerCase();
+        this.telephone = telephone;
+        setMotDePasse(motDePasse);
     }
 
     public boolean seConnecter(String email, String mdp) {
-        throw new UnsupportedOperationException("À implémenter");
+        return email != null && mdp != null
+                && this.email.equalsIgnoreCase(email.trim())
+                && motDePasse.equals(hacher(mdp, sel));
     }
 
     public abstract String getRole();
 
     @Override
     public void recevoirNotification(String message) {
-        throw new UnsupportedOperationException("À implémenter");
+        notifications.add(new Notification(message));
     }
 
     public void setMotDePasse(String mdp) {
-        throw new UnsupportedOperationException("À implémenter");
+        byte[] octets = new byte[16];
+        new SecureRandom().nextBytes(octets);
+        sel = HexFormat.of().formatHex(octets);
+        motDePasse = hacher(mdp, sel);
     }
 
+    private static String hacher(String mdp, String sel) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(md.digest((sel + mdp).getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Appelé après le chargement des fichiers, pour ne pas réutiliser un identifiant existant. */
     public static void initialiserProchainId(int id) {
-        throw new UnsupportedOperationException("À implémenter");
+        prochainId = id;
     }
 
     public List<Notification> getNotifications() {
-        throw new UnsupportedOperationException("À implémenter");
+        return Collections.unmodifiableList(notifications);
     }
 
     public long getNbNotificationsNonLues() {
-        throw new UnsupportedOperationException("À implémenter");
+        return notifications.stream().filter(n -> !n.isLue()).count();
     }
 
     public String getNomComplet() {
-        throw new UnsupportedOperationException("À implémenter");
+        return prenom + " " + nom;
     }
 
     public int getId() {
-        throw new UnsupportedOperationException("À implémenter");
+        return id;
     }
 
     public String getNom() {
-        throw new UnsupportedOperationException("À implémenter");
+        return nom;
     }
 
     public void setNom(String nom) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.nom = nom;
     }
 
     public String getPrenom() {
-        throw new UnsupportedOperationException("À implémenter");
+        return prenom;
     }
 
     public void setPrenom(String prenom) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.prenom = prenom;
     }
 
     public String getEmail() {
-        throw new UnsupportedOperationException("À implémenter");
+        return email;
     }
 
     public String getTelephone() {
-        throw new UnsupportedOperationException("À implémenter");
+        return telephone;
     }
 
     public void setTelephone(String telephone) {
-        throw new UnsupportedOperationException("À implémenter");
+        this.telephone = telephone;
     }
 }
