@@ -1,33 +1,39 @@
 package sallahli.model;
 
-// Squelette — à compléter par Anas
 public class PanneEclairage extends Signalement {
+    private static final long serialVersionUID = 1L;
+
+    private int nbLampadaires;
 
     public PanneEclairage(Citoyen auteur, String titre, String description, String adresse, int nbLampadaires) {
         super(auteur, titre, description, adresse);
+        if (nbLampadaires < 1) {
+            throw new IllegalArgumentException("Indiquez au moins un lampadaire en panne.");
+        }
+        this.nbLampadaires = nbLampadaires;
     }
 
     @Override
     public int calculerPriorite() {
-        throw new UnsupportedOperationException("À implémenter");
+        return getNbVotes() * POIDS_VOTE + 15 + 5 * Math.min(nbLampadaires, 10);
     }
 
     @Override
     public Specialite getSpecialiteRequise() {
-        throw new UnsupportedOperationException("À implémenter");
+        return Specialite.ECLAIRAGE;
     }
 
     @Override
     public String getType() {
-        throw new UnsupportedOperationException("À implémenter");
+        return "Panne d'éclairage";
     }
 
     @Override
     public String getDetails() {
-        throw new UnsupportedOperationException("À implémenter");
+        return "Lampadaires en panne : " + nbLampadaires;
     }
 
     public int getNbLampadaires() {
-        throw new UnsupportedOperationException("À implémenter");
+        return nbLampadaires;
     }
 }
